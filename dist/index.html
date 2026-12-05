@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumo do mês · FinTech</title>
+  <meta name="description" content="FinTech - controle de receitas, gastos, investimentos e metas. Tela Resumo do mês.">
+  <link rel="icon" href="./images/logo.svg" type="image/svg+xml">
+  <!-- CSS gerado pelo Tailwind (npm run build) -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="min-h-screen bg-fin-fundo font-sans text-fin-texto antialiased selection:bg-fin-ouro/40 [-webkit-tap-highlight-color:transparent]">
+
+  <!-- Manchas de cor suaves no fundo (só decoração) -->
+  <div aria-hidden="true" class="pointer-events-none fixed -top-40 -right-24 -z-10 size-[28rem] rounded-full bg-fin-ouro/25 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -bottom-40 -left-24 -z-10 size-[28rem] rounded-full bg-fin-medio/20 blur-3xl"></div>
+
+  <div class="lg:flex lg:min-h-screen">
+
+    <!-- ===================== MENU LATERAL ===================== -->
+    <!-- No celular: só a barra do topo (logo + avatar). No computador (lg): menu lateral fixo. -->
+    <aside class="fixed inset-x-0 top-0 z-30 px-4 py-3 text-white lg:sticky lg:inset-x-auto lg:flex lg:bg-linear-to-b lg:from-fin-verde lg:to-fin-escuro lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:px-5 lg:py-8 lg:shadow-none">
+
+      <!-- caixinha escondida do olho (fica aqui na barra, que nunca sai da tela) -->
+      <input type="checkbox" id="ocultar-valores" class="sr-only">
+      <!-- fundo verde da barra no celular: some ao rolar a tela (classe barra-fundo no input.css) -->
+      <div aria-hidden="true" class="barra-fundo absolute inset-0 -z-10 bg-linear-to-b from-fin-verde to-fin-escuro shadow-lg shadow-fin-escuro/20 lg:hidden"></div>
+
+      <div class="flex items-center justify-between">
+        <!-- logo + nome: ao rolar no celular, ganham uma pílula de vidro transparente pra continuar legíveis sem a barra -->
+        <div class="barra-logo flex items-center gap-3 text-xl font-extrabold max-lg:-my-1 max-lg:-ml-1 max-lg:rounded-full max-lg:py-1 max-lg:pr-3 max-lg:pl-1 max-lg:border max-lg:border-transparent max-lg:backdrop-blur-lg">
+          <img src="./images/logo.svg" alt="" class="size-9">
+          <span>Fin<span class="barra-tech text-fin-ouro">Tech</span></span>
+        </div>
+        <div class="flex items-center gap-2 lg:hidden">
+          <!-- olho do celular/tablet: fica na barra do topo, sempre à mão (ao rolar vira bolinha dourada, igual ao GP) -->
+          <label for="ocultar-valores" title="Mostrar ou ocultar valores" class="barra-olho grid size-10 cursor-pointer place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition duration-300 select-none hover:scale-110 active:scale-90 oculto:bg-fin-ouro oculto:text-fin-texto oculto:ring-fin-ouro olho-foco:outline-2 olho-foco:outline-offset-2 olho-foco:outline-fin-ouro">
+            <span class="sr-only">Mostrar ou ocultar valores</span>
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2 oculto:hidden" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg viewBox="0 0 24 24" class="hidden size-5 fill-none stroke-current stroke-2 oculto:block" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </label>
+          <span class="barra-bolinha grid size-10 place-items-center rounded-full bg-fin-ouro text-sm font-bold text-fin-texto ring-4 ring-white/20" title="Gustavo Pereira">GP</span>
+        </div>
+      </div>
+
+      <p class="mt-8 mb-2 hidden pl-2 text-xs font-semibold tracking-[0.18em] text-white/50 uppercase lg:block">Menu</p>
+
+      <nav aria-label="Menu principal" class="hidden lg:block">
+        <ul class="flex flex-col gap-2">
+          <li>
+            <button type="button" aria-current="page" class="cursor-pointer flex w-full items-center gap-3 rounded-2xl bg-white/10 py-2 pr-4 pl-2 text-left font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+              <span class="grid size-10 place-items-center rounded-xl bg-fin-ouro text-fin-texto shadow-lg shadow-fin-ouro/30">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+              </span>
+              Resumo do mês
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full items-center gap-3 rounded-2xl py-2 pr-4 pl-2 text-left font-semibold whitespace-nowrap text-white/80 transition duration-300 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+              <span class="grid size-10 place-items-center rounded-xl bg-white/10 transition duration-300 group-hover:scale-110 group-hover:bg-white/20">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V7a2 2 0 0 1 2-2h11"/><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="16.5" cy="14" r="1.4"/></svg>
+              </span>
+              Registrar gasto
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full items-center gap-3 rounded-2xl py-2 pr-4 pl-2 text-left font-semibold whitespace-nowrap text-white/80 transition duration-300 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+              <span class="grid size-10 place-items-center rounded-xl bg-white/10 transition duration-300 group-hover:scale-110 group-hover:bg-white/20">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+              </span>
+              Histórico
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full items-center gap-3 rounded-2xl py-2 pr-4 pl-2 text-left font-semibold whitespace-nowrap text-white/80 transition duration-300 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+              <span class="grid size-10 place-items-center rounded-xl bg-white/10 transition duration-300 group-hover:scale-110 group-hover:bg-white/20">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              </span>
+              Investimentos
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full items-center gap-3 rounded-2xl py-2 pr-4 pl-2 text-left font-semibold whitespace-nowrap text-white/80 transition duration-300 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+              <span class="grid size-10 place-items-center rounded-xl bg-white/10 transition duration-300 group-hover:scale-110 group-hover:bg-white/20">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+              </span>
+              Metas
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- usuário (só no computador) -->
+      <div class="mt-auto hidden items-center gap-3 border-t border-white/15 pt-5 text-sm lg:flex">
+        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-fin-ouro font-bold text-fin-texto ring-4 ring-white/20">GP</span>
+        <div class="leading-tight">
+          <p class="font-semibold">Gustavo Pereira</p>
+          <p class="text-white/60">gustavo@email.com</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO ===================== -->
+    <main class="flex-1 space-y-6 p-4 pt-20 pb-28 sm:p-6 sm:pt-[5.5rem] sm:pb-28 lg:p-10">
+
+      <!-- CABEÇALHO: título + seletor de mês + olho (ocultar valores) + notificações -->
+      <!-- No computador (lg) ele vira um card com degradê dourado -->
+      <header class="animate-surgir motion-reduce:animate-none relative z-20 flex items-center justify-between gap-4 lg:rounded-cartao lg:bg-linear-to-r lg:from-white lg:via-white/90 lg:to-amber-100 lg:px-8 lg:py-6 lg:shadow-cartao lg:ring-1 lg:ring-white">
+        <!-- decoração (só no computador) -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden overflow-hidden rounded-cartao lg:block">
+          <div class="absolute -top-20 -right-10 size-56 rounded-full bg-fin-ouro/35 blur-3xl"></div>
+          <div class="absolute -bottom-24 right-1/3 size-48 rounded-full bg-fin-medio/15 blur-3xl"></div>
+          <svg viewBox="0 0 200 200" class="absolute -top-10 right-40 size-44 fill-none stroke-fin-ouro/40 stroke-[1.5]"><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="98"/></svg>
+        </div>
+
+        <div class="relative">
+          <p class="mb-1 hidden items-center gap-1.5 text-xs font-semibold text-fin-suave lg:flex">
+            Início
+            <svg viewBox="0 0 24 24" class="size-3.5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            <span class="text-fin-verde">Resumo do mês</span>
+          </p>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">Resumo do <span class="bg-linear-to-r from-fin-medio via-fin-verde to-fin-ouro bg-clip-text text-transparent">mês</span></h1>
+          <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-fin-suave">
+            <span class="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+              12 de outubro de 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-fin-ok">
+              <span class="size-1.5 animate-pulse rounded-full bg-fin-ok"></span>
+              Mês no azul
+            </span>
+          </div>
+        </div>
+
+        <div class="relative flex items-center gap-2 lg:gap-3 lg:self-start">
+          <!-- seletor de mês: no tablet/computador mostra Ago, Set, Out + calendário; no celular só o botão do calendário -->
+          <nav aria-label="Escolher mês" class="mr-1 flex items-center rounded-full bg-white/80 p-1 shadow-cartao ring-1 ring-fin-linha md:backdrop-blur">
+            <button type="button" class="hidden cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-fin-suave transition hover:bg-fin-fundo hover:text-fin-texto active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:block">Ago</button>
+            <button type="button" class="hidden cursor-pointer rounded-full px-4 py-2 text-sm font-semibold text-fin-suave transition hover:bg-fin-fundo hover:text-fin-texto active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:block">Set</button>
+            <button type="button" aria-pressed="true" class="hidden cursor-pointer rounded-full bg-fin-verde px-4 py-2 text-sm font-bold text-white shadow-md shadow-fin-verde/30 transition active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:block">Out</button>
+            <!-- divisória + botão do calendário (abre todos os meses do ano, sem JavaScript).
+                 No celular o painel se alinha pela borda direita do cabeçalho (md:relative só a partir do tablet) -->
+            <span aria-hidden="true" class="mx-1 hidden h-6 w-px bg-fin-linha md:block"></span>
+            <details name="painel-topo" class="group md:relative">
+              <summary title="Ver todos os meses" class="grid size-9 cursor-pointer list-none place-items-center rounded-full text-fin-verde transition duration-300 hover:bg-fin-fundo active:scale-90 group-open:bg-fin-verde group-open:text-white group-open:hover:bg-fin-medio focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro [&::-webkit-details-marker]:hidden">
+                <span class="sr-only">Abrir calendário com todos os meses</span>
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>
+              </summary>
+              <div class="animate-surgir motion-reduce:animate-none absolute right-0 z-30 mt-4 w-[min(20rem,calc(100vw-2rem))] rounded-3xl bg-white p-4 shadow-2xl ring-1 ring-fin-linha">
+                <div class="flex items-center justify-between pb-3">
+                  <button type="button" title="Ano anterior" class="grid size-9 cursor-pointer place-items-center rounded-full text-fin-verde transition hover:bg-fin-fundo active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+                    <span class="sr-only">Ano anterior</span>
+                    <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                  </button>
+                  <p class="text-center leading-tight"><span class="block text-xs font-semibold tracking-wider text-fin-suave uppercase">Escolha o mês</span><span class="text-lg font-extrabold">2026</span></p>
+                  <button type="button" disabled title="2027 ainda não chegou" class="grid size-9 cursor-not-allowed place-items-center rounded-full text-fin-suave/40">
+                    <span class="sr-only">Próximo ano</span>
+                    <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <ul class="grid grid-cols-3 gap-1.5">
+                  <li><button type="button" title="Janeiro de 2026: fechou no vermelho" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Jan<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-erro"></span><span class="sr-only"> (fechou no vermelho)</span></button></li>
+                  <li><button type="button" title="Fevereiro de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Fev<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Março de 2026: fechou no vermelho" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Mar<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-erro"></span><span class="sr-only"> (fechou no vermelho)</span></button></li>
+                  <li><button type="button" title="Abril de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Abr<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Maio de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Mai<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Junho de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Jun<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Julho de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Jul<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Agosto de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Ago<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" title="Setembro de 2026: fechou no azul" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-texto transition hover:bg-fin-fundo active:scale-95 active:bg-fin-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Set<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ok"></span><span class="sr-only"> (fechou no azul)</span></button></li>
+                  <li><button type="button" aria-pressed="true" title="Outubro de 2026 (mês atual)" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-2xl bg-fin-verde py-2.5 text-sm font-bold text-white shadow-md shadow-fin-verde/30 transition active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Out<span aria-hidden="true" class="size-1.5 rounded-full bg-fin-ouro"></span><span class="sr-only"> (mês atual)</span></button></li>
+                  <li><button type="button" disabled title="Novembro ainda não chegou" class="flex w-full cursor-not-allowed flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-suave/45">Nov<span aria-hidden="true" class="size-1.5 rounded-full bg-transparent"></span></button></li>
+                  <li><button type="button" disabled title="Dezembro ainda não chegou" class="flex w-full cursor-not-allowed flex-col items-center gap-1 rounded-2xl py-2.5 text-sm font-semibold text-fin-suave/45">Dez<span aria-hidden="true" class="size-1.5 rounded-full bg-transparent"></span></button></li>
+                </ul>
+                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-fin-linha pt-3 text-xs text-fin-suave">
+                  <span class="flex items-center gap-1.5"><span aria-hidden="true" class="size-2 rounded-full bg-fin-ok"></span>Fechou no azul</span>
+                  <span class="flex items-center gap-1.5"><span aria-hidden="true" class="size-2 rounded-full bg-fin-erro"></span>No vermelho</span>
+                  <span class="flex items-center gap-1.5"><span aria-hidden="true" class="size-2 rounded-full bg-fin-ouro"></span>Mês atual</span>
+                </div>
+              </div>
+            </details>
+          </nav>
+
+          <!-- Notificações: <details> abre e fecha sozinho, sem JavaScript -->
+          <details name="painel-topo" class="relative">
+            <summary class="relative grid size-11 cursor-pointer list-none place-items-center rounded-full bg-white text-fin-verde shadow-cartao transition duration-300 hover:bg-fin-claro active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro [&::-webkit-details-marker]:hidden" title="Notificações">
+              <span class="sr-only">Notificações (3 novas)</span>
+              <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+              <span aria-hidden="true" class="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-fin-erro text-[10px] font-bold text-white ring-2 ring-fin-fundo">3</span>
+            </summary>
+            <div class="absolute right-0 mt-3 w-72 rounded-2xl bg-white p-2 shadow-2xl ring-1 ring-fin-linha sm:w-80">
+              <p class="px-3 pt-2 pb-1 text-xs font-bold tracking-wider text-fin-suave uppercase">Notificações</p>
+              <ul>
+                <li class="flex gap-3 rounded-xl p-3 transition hover:bg-fin-fundo active:bg-fin-claro">
+                  <span class="mt-1.5 size-2 shrink-0 rounded-full bg-fin-ouro"></span>
+                  <p class="text-sm">Você já usou <strong>64% dos recebimentos</strong> de outubro.<span class="block text-xs text-fin-suave">Hoje</span></p>
+                </li>
+                <li class="flex gap-3 rounded-xl p-3 transition hover:bg-fin-fundo active:bg-fin-claro">
+                  <span class="mt-1.5 size-2 shrink-0 rounded-full bg-fin-ok"></span>
+                  <p class="text-sm"><strong>Meta em 65%!</strong> A reserva de emergência já tem R$ 6.500.<span class="block text-xs text-fin-suave">Ontem</span></p>
+                </li>
+                <li class="flex gap-3 rounded-xl p-3 transition hover:bg-fin-fundo active:bg-fin-claro">
+                  <span class="mt-1.5 size-2 shrink-0 rounded-full bg-fin-medio"></span>
+                  <p class="text-sm"><strong>Freelance</strong> de R$ 700 recebido.<span class="block text-xs text-fin-suave">09/10</span></p>
+                </li>
+              </ul>
+            </div>
+          </details>
+          <!-- olho do computador: do lado do sininho (no celular ele fica na barra verde do topo) -->
+          <label for="ocultar-valores" title="Mostrar ou ocultar valores" class="hidden size-11 cursor-pointer place-items-center rounded-full bg-white text-fin-verde shadow-cartao transition duration-300 select-none hover:scale-105 active:scale-90 oculto:bg-fin-ouro oculto:text-fin-texto lg:grid olho-foco:outline-2 olho-foco:outline-offset-2 olho-foco:outline-fin-ouro">
+            <span class="sr-only">Mostrar ou ocultar valores</span>
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2 oculto:hidden" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg viewBox="0 0 24 24" class="hidden size-5 fill-none stroke-current stroke-2 oculto:block" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </label>
+        </div>
+      </header>
+
+      <!-- SALDO + CARTÃO -->
+      <section class="animate-surgir motion-reduce:animate-none relative overflow-hidden rounded-cartao bg-linear-to-br from-fin-escuro via-fin-verde to-fin-medio p-6 text-white shadow-2xl shadow-fin-escuro/30 [animation-delay:60ms] sm:p-10" aria-labelledby="titulo-saldo">
+        <div aria-hidden="true" class="absolute -top-32 -right-24 size-[26rem] rounded-full border-[3rem] border-white/5"></div>
+        <div aria-hidden="true" class="absolute -bottom-24 left-1/3 size-64 rounded-full bg-fin-ouro/10 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p class="font-bold text-fin-ouro">Olá, Gustavo 👋</p>
+            <h2 id="titulo-saldo" class="mt-1 text-xs font-semibold tracking-[0.16em] text-white/70 uppercase">Saldo do mês · outubro de 2026</h2>
+            <p class="mt-1 font-extrabold tracking-tight tabular-nums transition duration-300 oculto:blur-md oculto:select-none">
+              <span class="mr-1 align-top text-2xl text-white/75">R$</span><span class="text-5xl sm:text-6xl">1.850</span><span class="text-3xl sm:text-4xl">,00</span>
+            </p>
+            <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold ring-1 ring-white/20 backdrop-blur-sm">
+              <span class="size-2 rounded-full bg-emerald-300"></span>
+              36% dos recebimentos ainda livres
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="button" class="cursor-pointer rounded-xl bg-fin-ouro px-4 py-3 font-bold text-fin-texto sm:px-6 shadow-lg shadow-fin-ouro/30 transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-xl active:translate-y-0 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">+ Novo gasto</button>
+              <button type="button" class="cursor-pointer rounded-xl border-2 border-white/60 px-4 py-3 font-bold sm:px-6 transition duration-300 hover:border-white hover:bg-white/10 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Ver histórico</button>
+            </div>
+          </div>
+
+          <!-- pilha de cartões (só no computador): abre em leque quando o mouse passa (group-hover) -->
+          <div tabindex="0" aria-label="Cartão FinTech de débito, final 4821" class="group relative mx-auto hidden h-52 w-full max-w-sm shrink-0 cursor-pointer rounded-2xl outline-none lg:mx-0 lg:mr-8 lg:block lg:w-96">
+            <div aria-hidden="true" class="absolute inset-0 -translate-x-3 translate-y-2 -rotate-6 rounded-2xl bg-linear-to-br from-amber-300 to-fin-ouro transition duration-500 group-hover:-translate-x-8 group-hover:-rotate-12 group-focus-visible:-translate-x-8 group-focus-visible:-rotate-12 group-active:-translate-x-8 group-active:-rotate-12"></div>
+            <div aria-hidden="true" class="absolute inset-0 translate-x-3 rotate-6 rounded-2xl bg-fin-medio/80 transition duration-500 group-hover:translate-x-8 group-hover:rotate-12 group-focus-visible:translate-x-8 group-focus-visible:rotate-12 group-active:translate-x-8 group-active:rotate-12"></div>
+            <div class="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-fin-verde to-fin-medio p-6 shadow-2xl ring-1 ring-white/15 transition duration-500 group-hover:-translate-y-2 group-focus-visible:-translate-y-2 group-focus-visible:ring-2 group-focus-visible:ring-fin-ouro group-active:-translate-y-2">
+              <!-- brilho que atravessa o cartão no hover -->
+              <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/25 to-transparent transition duration-1000 group-hover:translate-x-[300%] group-focus-visible:translate-x-[300%]"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-extrabold">FinTech</span>
+                <span class="text-xs font-bold tracking-[0.2em]">DÉBITO</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div aria-hidden="true" class="h-8 w-11 rounded-lg bg-linear-to-br from-amber-100 to-fin-ouro"></div>
+                <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-white/80 stroke-2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.5a13 13 0 0 1 0 19"/></svg>
+              </div>
+              <p class="text-base font-semibold tracking-[0.12em] whitespace-nowrap tabular-nums sm:text-lg sm:tracking-[0.18em]">
+                <span class="sr-only">Número do cartão: </span>
+                <span class="oculto:hidden">5390 7712 0458 4821</span>
+                <span class="hidden oculto:inline" aria-hidden="true">•••• •••• •••• ••••</span>
+              </p>
+              <div class="flex items-end justify-between text-xs">
+                <div>
+                  <p class="tracking-widest text-white/70">TITULAR</p>
+                  <p class="text-sm font-bold transition duration-300 oculto:blur-sm oculto:select-none">GUSTAVO PEREIRA</p>
+                </div>
+                <div class="text-right">
+                  <p class="tracking-widest text-white/70">VALIDADE</p>
+                  <p class="text-sm font-bold transition duration-300 oculto:blur-sm oculto:select-none">10/30</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ATALHOS (como nos apps de banco) -->
+      <nav aria-label="Atalhos" class="animate-surgir motion-reduce:animate-none [animation-delay:120ms]">
+        <ul class="grid grid-cols-5 gap-2 sm:gap-4">
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-2 rounded-2xl p-1 text-center text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:flex-row md:gap-3 md:bg-white md:p-4 md:text-left md:text-sm md:shadow-cartao md:hover:-translate-y-1 md:hover:shadow-xl active:scale-95">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-fin-ok shadow-cartao transition duration-300 group-hover:bg-fin-ok group-hover:text-white group-active:bg-fin-ok group-active:text-white md:size-10 md:rounded-xl md:bg-emerald-100 md:shadow-none">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </span>
+              Nova receita
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-2 rounded-2xl p-1 text-center text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:flex-row md:gap-3 md:bg-white md:p-4 md:text-left md:text-sm md:shadow-cartao md:hover:-translate-y-1 md:hover:shadow-xl active:scale-95">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-amber-700 shadow-cartao transition duration-300 group-hover:bg-fin-ouro group-hover:text-fin-texto group-active:bg-fin-ouro group-active:text-fin-texto md:size-10 md:rounded-xl md:bg-amber-100 md:shadow-none">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              </span>
+              Investir
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-2 rounded-2xl p-1 text-center text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:flex-row md:gap-3 md:bg-white md:p-4 md:text-left md:text-sm md:shadow-cartao md:hover:-translate-y-1 md:hover:shadow-xl active:scale-95">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-fin-verde shadow-cartao transition duration-300 group-hover:bg-fin-verde group-hover:text-white group-active:bg-fin-verde group-active:text-white md:size-10 md:rounded-xl md:bg-fin-claro md:shadow-none">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+              </span>
+              Nova meta
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-2 rounded-2xl p-1 text-center text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:flex-row md:gap-3 md:bg-white md:p-4 md:text-left md:text-sm md:shadow-cartao md:hover:-translate-y-1 md:hover:shadow-xl active:scale-95">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-sky-700 shadow-cartao transition duration-300 group-hover:bg-sky-600 group-hover:text-white group-active:bg-sky-600 group-active:text-white md:size-10 md:rounded-xl md:bg-sky-100 md:shadow-none">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M2 20h20"/></svg>
+              </span>
+              Relatórios
+            </button>
+          </li>
+          <li>
+            <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-2 rounded-2xl p-1 text-center text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro md:flex-row md:gap-3 md:bg-white md:p-4 md:text-left md:text-sm md:shadow-cartao md:hover:-translate-y-1 md:hover:shadow-xl active:scale-95">
+              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-fuchsia-700 shadow-cartao transition duration-300 group-hover:bg-fuchsia-600 group-hover:text-white group-active:bg-fuchsia-600 group-active:text-white md:size-10 md:rounded-xl md:bg-fuchsia-100 md:shadow-none">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+              </span>
+              Categorias
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- MEUS CARTÕES (celular e tablet): carrossel igual app de banco. No computador o cartão fica no bloco do saldo. -->
+      <section aria-labelledby="titulo-cartoes" class="animate-surgir motion-reduce:animate-none [animation-delay:150ms] lg:hidden">
+        <div class="flex items-end justify-between gap-3">
+          <h2 id="titulo-cartoes" class="text-lg font-bold">Meus cartões</h2>
+          <p class="text-xs font-semibold text-fin-suave">Toque no cartão para virar</p>
+        </div>
+
+        <div class="-mx-4 mt-3 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-4 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6">
+
+          <!-- cartão que vira: cada toque marca/desmarca uma caixinha escondida (peer-checked), sem JavaScript -->
+          <div class="relative h-44 w-72 shrink-0 snap-start select-none perspective-distant">
+            <input type="checkbox" id="virar-cartao" class="peer sr-only">
+            <div class="relative size-full rounded-2xl shadow-xl shadow-fin-escuro/25 transition duration-700 transform-3d peer-checked:rotate-y-180 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-fin-ouro motion-reduce:transition-none">
+
+              <!-- frente -->
+              <div class="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-fin-verde to-fin-medio p-5 text-white ring-1 ring-white/15 backface-hidden">
+                <div aria-hidden="true" class="absolute -right-12 -bottom-20 size-44 rounded-full border-[1.5rem] border-white/5"></div>
+                <div class="relative flex items-center justify-between">
+                  <span class="text-lg font-extrabold">Fin<span class="text-fin-ouro">Tech</span></span>
+                  <span class="text-xs font-bold tracking-[0.2em]">DÉBITO</span>
+                </div>
+                <div class="relative flex items-center gap-3">
+                  <div aria-hidden="true" class="h-7 w-10 rounded-md bg-linear-to-br from-amber-100 to-fin-ouro"></div>
+                  <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-white/80 stroke-2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M15.5 2.5a13 13 0 0 1 0 19"/></svg>
+                </div>
+                <p class="relative text-base font-semibold tracking-[0.12em] whitespace-nowrap tabular-nums">
+                  <span class="sr-only">Número do cartão: </span>
+                  <span class="oculto:hidden">5390 7712 0458 4821</span>
+                  <span class="hidden oculto:inline" aria-hidden="true">•••• •••• •••• ••••</span>
+                </p>
+                <div class="relative flex items-end justify-between text-[11px]">
+                  <div>
+                    <p class="tracking-widest text-white/70">TITULAR</p>
+                    <p class="text-sm font-bold transition duration-300 oculto:blur-sm oculto:select-none">GUSTAVO PEREIRA</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="tracking-widest text-white/70">VALIDADE</p>
+                    <p class="text-sm font-bold transition duration-300 oculto:blur-sm oculto:select-none">10/30</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- verso -->
+              <div class="absolute inset-0 flex flex-col overflow-hidden rounded-2xl bg-linear-to-br from-fin-escuro to-fin-verde text-white ring-1 ring-white/15 rotate-y-180 backface-hidden">
+                <div aria-hidden="true" class="mt-5 h-9 w-full bg-fin-texto/80"></div>
+                <div class="mt-4 flex items-center gap-3 px-5">
+                  <div aria-hidden="true" class="h-8 flex-1 rounded-md bg-linear-to-r from-white/90 to-white/60"></div>
+                  <p class="rounded-md bg-white px-2.5 py-1 text-sm font-bold text-fin-texto tabular-nums">
+                    CVV <span class="oculto:hidden">382</span><span class="hidden oculto:inline" aria-hidden="true">•••</span>
+                  </p>
+                </div>
+                <p class="mt-auto px-5 pb-4 text-[11px] leading-snug text-white/70">Cartão de débito FinTech · uso pessoal e intransferível</p>
+              </div>
+            </div>
+            <!-- área de toque: cobre o cartão inteiro -->
+            <label for="virar-cartao" class="absolute inset-0 z-10 cursor-pointer rounded-2xl">
+              <span class="sr-only">Cartão FinTech de débito, final 4821. Toque para virar e ver o verso.</span>
+            </label>
+          </div>
+
+          <!-- novo cartão virtual -->
+          <button type="button" class="cursor-pointer grid h-44 w-44 shrink-0 snap-start place-items-center rounded-2xl border-2 border-dashed border-fin-medio/40 bg-white/60 text-center text-sm font-bold text-fin-verde transition hover:bg-white active:scale-95 active:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">
+            <span class="flex flex-col items-center gap-2">
+              <span class="grid size-11 place-items-center rounded-full bg-fin-claro">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-[2.4]" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              </span>
+              Criar cartão<br>virtual
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DICA DO MÊS -->
+      <aside class="animate-surgir motion-reduce:animate-none flex flex-col gap-4 rounded-3xl bg-linear-to-r from-amber-100 via-amber-50 to-white p-5 ring-1 ring-fin-ouro/40 [animation-delay:180ms] sm:flex-row sm:items-center" aria-label="Dica do mês">
+        <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-fin-ouro text-fin-texto shadow-lg shadow-fin-ouro/30">
+          <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+        </span>
+        <div class="flex-1">
+          <p class="font-bold">Dica do mês</p>
+          <p class="text-sm text-fin-suave">Com <strong class="text-fin-texto transition oculto:blur-sm">R$ 1.850</strong> livres e <strong class="text-fin-texto">19 dias</strong> até o fim de outubro, dá pra gastar até <strong class="text-fin-texto transition oculto:blur-sm">R$ 97 por dia</strong> e fechar o mês no azul.</p>
+        </div>
+        <button type="button" class="cursor-pointer inline-flex items-center gap-1 self-start rounded-xl bg-fin-texto px-4 py-2.5 text-sm font-bold whitespace-nowrap text-white transition duration-300 hover:bg-fin-verde active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro sm:self-center">
+          Ver planejamento
+          <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </aside>
+
+      <!-- INDICADORES -->
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Indicadores do mês">
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-5 shadow-cartao transition duration-300 [animation-delay:240ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <span class="grid size-11 place-items-center rounded-full bg-emerald-100 text-fin-ok">
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+          </span>
+          <h2 class="mt-4 text-xs font-semibold tracking-wider text-fin-suave uppercase">Recebimentos</h2>
+          <p class="mt-1 text-2xl font-extrabold text-fin-ok tabular-nums transition duration-300 oculto:blur-sm oculto:select-none">R$ 5.200,00</p>
+          <p class="mt-1 text-sm text-fin-suave">Salário + freelance</p>
+        </article>
+
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-5 shadow-cartao transition duration-300 [animation-delay:300ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <span class="grid size-11 place-items-center rounded-full bg-red-100 text-fin-erro">
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+          </span>
+          <h2 class="mt-4 text-xs font-semibold tracking-wider text-fin-suave uppercase">Gastos</h2>
+          <p class="mt-1 text-2xl font-extrabold text-fin-erro tabular-nums transition duration-300 oculto:blur-sm oculto:select-none">R$ 3.350,00</p>
+          <p class="mt-1 text-sm text-fin-suave">64% dos recebimentos</p>
+          <div class="mt-3 h-2 overflow-hidden rounded-full bg-red-100" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Gastos: 64% dos recebimentos">
+            <div class="h-full w-[64%] rounded-full bg-linear-to-r from-red-400 to-fin-erro"></div>
+          </div>
+        </article>
+
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-5 shadow-cartao transition duration-300 [animation-delay:360ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <span class="grid size-11 place-items-center rounded-full bg-amber-100 text-amber-700">
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+          </span>
+          <h2 class="mt-4 text-xs font-semibold tracking-wider text-fin-suave uppercase">Investido</h2>
+          <p class="mt-1 text-2xl font-extrabold tabular-nums transition duration-300 oculto:blur-sm oculto:select-none">R$ 12.400,00</p>
+          <p class="mt-1 text-sm font-semibold text-fin-ok tabular-nums transition duration-300 oculto:blur-sm">Rende R$ 138,20/mês</p>
+        </article>
+
+        <article class="animate-surgir motion-reduce:animate-none relative rounded-3xl bg-white p-5 shadow-cartao transition duration-300 [animation-delay:420ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <span class="grid size-11 place-items-center rounded-full bg-fin-claro text-fin-verde">
+            <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.6"/></svg>
+          </span>
+          <span class="absolute top-5 right-5 flex items-center gap-2 rounded-full bg-red-50 px-2.5 py-1 text-xs font-bold text-fin-erro">
+            <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-fin-erro opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-fin-erro"></span></span>
+            Novo
+          </span>
+          <h2 class="mt-4 text-xs font-semibold tracking-wider text-fin-suave uppercase">Último gasto · 12/10</h2>
+          <p class="mt-1 font-bold">Supermercado Bom Preço</p>
+          <p class="mt-1 text-lg font-extrabold text-fin-erro tabular-nums transition duration-300 oculto:blur-sm oculto:select-none">− R$ 187,40</p>
+        </article>
+      </section>
+
+      <!-- GRÁFICO + MOVIMENTAÇÕES + META -->
+      <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Detalhes do mês">
+
+        <!-- Gastos por semana -->
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-6 shadow-cartao transition duration-300 [animation-delay:480ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-lg font-bold">Gastos por semana</h2>
+            <span class="rounded-full bg-fin-fundo px-3 py-1 text-xs font-bold text-fin-suave tabular-nums transition oculto:blur-sm">Total R$ 3.350</span>
+          </div>
+          <figure class="mt-6">
+            <div class="flex h-56 items-end justify-around gap-3 border-b border-fin-linha pb-3">
+              <div class="group flex flex-col items-center gap-2">
+                <span class="rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums transition group-hover:bg-fin-verde group-hover:text-white group-active:bg-fin-verde group-active:text-white oculto:blur-sm">R$ 2.153</span>
+                <div class="h-40 w-11 origin-bottom animate-crescer motion-reduce:animate-none rounded-t-xl rounded-b-md bg-linear-to-b from-fin-medio to-fin-verde [animation-delay:650ms] transition group-hover:brightness-125 group-active:brightness-125"></div>
+              </div>
+              <div class="group flex flex-col items-center gap-2">
+                <span class="rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums transition group-hover:bg-fin-verde group-hover:text-white group-active:bg-fin-verde group-active:text-white oculto:blur-sm">R$ 1.197</span>
+                <div class="h-[5.5rem] w-11 origin-bottom animate-crescer motion-reduce:animate-none rounded-t-xl rounded-b-md bg-linear-to-b from-fin-medio to-fin-verde [animation-delay:800ms] transition group-hover:brightness-125 group-active:brightness-125"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-xs font-bold text-fin-suave">—</span>
+                <div class="h-8 w-11 rounded-xl border-2 border-dashed border-fin-linha"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <span class="text-xs font-bold text-fin-suave">—</span>
+                <div class="h-8 w-11 rounded-xl border-2 border-dashed border-fin-linha"></div>
+              </div>
+            </div>
+            <div class="mt-2 flex justify-around text-xs text-fin-suave" aria-hidden="true">
+              <span class="w-11 text-center">Sem 1</span>
+              <span class="w-11 text-center">Sem 2</span>
+              <span class="w-11 text-center">Sem 3</span>
+              <span class="w-11 text-center">Sem 4</span>
+            </div>
+            <figcaption class="sr-only">Gastos por semana em outubro: semana 1, R$ 2.153; semana 2, R$ 1.197; semanas 3 e 4 ainda sem gastos. Total de R$ 3.350.</figcaption>
+          </figure>
+        </article>
+
+        <!-- Últimas movimentações (estilo extrato de banco) -->
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-6 shadow-cartao transition duration-300 [animation-delay:540ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-lg font-bold">Últimas movimentações</h2>
+            <button type="button" class="cursor-pointer rounded-lg text-sm font-bold text-fin-medio transition hover:text-fin-verde hover:underline active:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Ver extrato</button>
+          </div>
+          <ul class="mt-4 divide-y divide-fin-linha">
+            <li class="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-fin-fundo active:scale-[0.98] active:bg-fin-claro">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-red-100 text-fin-erro">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.6"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Supermercado</p>
+                <p class="text-xs text-fin-suave">12/10 · Alimentação</p>
+              </div>
+              <span class="font-bold whitespace-nowrap text-fin-erro tabular-nums transition oculto:blur-sm">− R$ 187,40</span>
+            </li>
+            <li class="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-fin-fundo active:scale-[0.98] active:bg-fin-claro">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-700">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 21v-3"/><path d="M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Bilhete Único</p>
+                <p class="text-xs text-fin-suave">10/10 · Transporte</p>
+              </div>
+              <span class="font-bold whitespace-nowrap text-fin-erro tabular-nums transition oculto:blur-sm">− R$ 120,00</span>
+            </li>
+            <li class="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-fin-fundo active:scale-[0.98] active:bg-fin-claro">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-fin-ok">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Freelance</p>
+                <p class="text-xs text-fin-suave">09/10 · Receita extra</p>
+              </div>
+              <span class="font-bold whitespace-nowrap text-fin-ok tabular-nums transition oculto:blur-sm">+ R$ 700,00</span>
+            </li>
+            <li class="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-fin-fundo active:scale-[0.98] active:bg-fin-claro">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-fin-ok">
+                <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">Salário</p>
+                <p class="text-xs text-fin-suave">05/10 · Salário</p>
+              </div>
+              <span class="font-bold whitespace-nowrap text-fin-ok tabular-nums transition oculto:blur-sm">+ R$ 4.500,00</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Meta em destaque -->
+        <article class="animate-surgir motion-reduce:animate-none rounded-3xl bg-white p-6 shadow-cartao transition duration-300 [animation-delay:600ms] hover:-translate-y-1 hover:shadow-xl active:scale-[0.98] md:col-span-2 xl:col-span-1">
+          <h2 class="text-lg font-bold">Meta em destaque</h2>
+          <div class="mt-5 flex items-center gap-5">
+            <div class="relative size-28 shrink-0">
+              <svg viewBox="0 0 100 100" class="size-28 -rotate-90" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" class="fill-none stroke-fin-claro" stroke-width="12"/>
+                <circle cx="50" cy="50" r="40" class="fill-none stroke-fin-ok animate-anel motion-reduce:animate-none" stroke-width="12" stroke-linecap="round" stroke-dasharray="163.4 251.3"/>
+              </svg>
+              <span class="absolute inset-0 grid place-items-center text-xl font-extrabold">65%</span>
+            </div>
+            <div>
+              <p class="font-bold">Reserva de emergência</p>
+              <p class="mt-1 text-sm text-fin-suave tabular-nums transition oculto:blur-sm">R$ 6.500 de R$ 10.000</p>
+              <p class="mt-2 inline-block rounded-full bg-fin-claro px-3 py-1 text-xs font-semibold text-fin-verde tabular-nums transition oculto:blur-sm">Faltam R$ 3.500</p>
+            </div>
+          </div>
+          <button type="button" class="cursor-pointer mt-6 block w-full rounded-xl border-2 border-fin-verde py-3 text-center font-bold text-fin-verde transition duration-300 hover:bg-fin-verde hover:text-white active:scale-95 active:bg-fin-verde active:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fin-ouro">Ver metas</button>
+        </article>
+      </section>
+
+      <footer class="pt-2 pb-4 text-center text-xs text-fin-suave">
+        FinTech · Projeto acadêmico FIAP · 2026
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================== BARRA INFERIOR (só no celular, igual app de banco) ===================== -->
+  <nav aria-label="Menu do celular" class="fixed inset-x-0 bottom-0 z-40 border-t border-fin-linha bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+    <ul class="mx-auto grid max-w-md grid-cols-5 items-end px-2 pt-2 pb-2 text-[11px] font-semibold text-fin-suave">
+      <li>
+        <button type="button" aria-current="page" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-xl py-1 text-fin-verde transition active:scale-90 focus-visible:outline-2 focus-visible:outline-fin-ouro">
+          <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Início
+        </button>
+      </li>
+      <li>
+        <button type="button" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-xl py-1 transition hover:text-fin-verde active:scale-90 active:bg-fin-claro active:text-fin-verde focus-visible:outline-2 focus-visible:outline-fin-ouro">
+          <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          Histórico
+        </button>
+      </li>
+      <li class="-mt-7">
+        <button type="button" class="cursor-pointer group flex w-full flex-col items-center gap-1 rounded-xl text-fin-texto focus-visible:outline-2 focus-visible:outline-fin-ouro">
+          <span class="grid size-14 place-items-center rounded-full bg-fin-ouro shadow-lg shadow-fin-ouro/40 ring-4 ring-white transition group-hover:bg-amber-300 group-active:scale-90 group-active:bg-amber-300">
+            <svg viewBox="0 0 24 24" class="size-7 fill-none stroke-current stroke-[2.4]" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </span>
+          Novo gasto
+        </button>
+      </li>
+      <li>
+        <button type="button" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-xl py-1 transition hover:text-fin-verde active:scale-90 active:bg-fin-claro active:text-fin-verde focus-visible:outline-2 focus-visible:outline-fin-ouro">
+          <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          Investir
+        </button>
+      </li>
+      <li>
+        <button type="button" class="cursor-pointer flex w-full flex-col items-center gap-1 rounded-xl py-1 transition hover:text-fin-verde active:scale-90 active:bg-fin-claro active:text-fin-verde focus-visible:outline-2 focus-visible:outline-fin-ouro">
+          <svg viewBox="0 0 24 24" class="size-6 fill-none stroke-current stroke-2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+          Metas
+        </button>
+      </li>
+    </ul>
+  </nav>
+</body>
+</html>

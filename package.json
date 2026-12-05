@@ -1,0 +1,20 @@
+{
+  "name": "fintech-fase4",
+  "version": "1.0.0",
+  "description": "Tela Resumo do mês do projeto Fintech, feita com HTML e Tailwind CSS",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch"
+  },
+  "keywords": [
+    "fintech",
+    "tailwindcss",
+    "html",
+    "fiap"
+  ],
+  "author": "Gustavo Pereira",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

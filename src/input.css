@@ -1,0 +1,119 @@
+/* ============================================================
+   FINTECH · arquivo de ENTRADA do Tailwind CSS
+   O navegador não lê este arquivo: o Tailwind lê ele + as classes
+   do index.html e gera o CSS final em dist/css/styles.css
+   ============================================================ */
+
+/* Fonte do projeto (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Importa o Tailwind */
+@import "tailwindcss";
+
+/* Botão de "olho" (igual app de banco), sem JavaScript:
+   quando a caixinha #ocultar-valores está marcada, tudo que tiver
+   a variante oculto: muda. Ex.: oculto:blur-sm deixa o valor borrado. */
+@custom-variant oculto (&:where(body:has(#ocultar-valores:checked) *));
+/* contorno dourado nos botões de olho quando a caixinha recebe foco pelo teclado */
+@custom-variant olho-foco (&:where(body:has(#ocultar-valores:focus-visible) *));
+
+/* Identidade visual da Fintech: cores, fonte, arredondamento e sombra.
+   Cada variável vira classe do Tailwind:
+   --color-fin-ouro  -> bg-fin-ouro, text-fin-ouro, border-fin-ouro...
+   --radius-cartao   -> rounded-cartao
+   --shadow-cartao   -> shadow-cartao */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+  --color-fin-escuro: #0a3533;
+  --color-fin-verde: #0f4c4a;
+  --color-fin-medio: #1b7a70;
+  --color-fin-claro: #e3f0ee;
+  --color-fin-ouro: #f2b84b;
+  --color-fin-ouro-escuro: #b7791f;
+  --color-fin-fundo: #eef3f2;
+  --color-fin-texto: #14201f;
+  --color-fin-suave: #5d6f6d;
+  --color-fin-linha: #d9e3e1;
+  --color-fin-ok: #1e8e5a;
+  --color-fin-erro: #c0392b;
+
+  --radius-cartao: 1.75rem;
+  --shadow-cartao: 0 18px 40px rgb(15 76 74 / 0.12);
+
+  /* Animações da Fintech (namespace --animate-) -> animate-surgir, animate-crescer, animate-anel */
+  --animate-surgir: surgir 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-crescer: crescer 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-anel: anel 1.2s ease-out 0.5s both;
+
+  /* card aparece subindo */
+  @keyframes surgir {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* barra do gráfico cresce de baixo pra cima */
+  @keyframes crescer {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  /* anel da meta se desenha até 65% */
+  @keyframes anel {
+    from { stroke-dashoffset: 163.4; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+/* ============================================================
+   Barra do topo no CELULAR/TABLET: conforme a pessoa rola a tela,
+   o fundo verde SOME e só ficam flutuando:
+   - o símbolo + nome FinTech (numa pílula de vidro transparente, pra dar pra ler
+     tanto em cima do cartão verde quanto do fundo claro)
+   - as duas bolinhas douradas: o olho e o GP
+   Usa "scroll-driven animation" do CSS: a animação anda junto
+   com a rolagem, sem JavaScript. Navegador que não suporta
+   simplesmente mostra a barra verde normal.
+   ============================================================ */
+@keyframes barra-sumir {
+  to { opacity: 0; }
+}
+@keyframes logo-flutuar {
+  to {
+    color: var(--color-fin-escuro);
+    background-color: rgb(255 255 255 / 0.5);
+    border-color: rgb(255 255 255 / 0.7);
+    text-shadow: 0 0 12px rgb(255 255 255 / 0.9), 0 0 4px rgb(255 255 255 / 0.7);
+    box-shadow: 0 8px 22px rgb(10 53 51 / 0.18);
+  }
+}
+@keyframes tech-escurecer {
+  to { color: var(--color-fin-ouro-escuro); }
+}
+@keyframes olho-dourado {
+  to {
+    background-color: var(--color-fin-ouro);
+    color: var(--color-fin-texto);
+  }
+}
+@keyframes bolinha-flutuar {
+  to { box-shadow: 0 0 0 3px rgb(255 255 255 / 0.9), 0 8px 20px rgb(10 53 51 / 0.25); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (width < 64rem) {
+    .barra-fundo,
+    .barra-logo,
+    .barra-tech,
+    .barra-olho,
+    .barra-bolinha {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+    .barra-fundo { animation-name: barra-sumir; }
+    .barra-logo { animation-name: logo-flutuar; }
+    .barra-tech { animation-name: tech-escurecer; }
+    .barra-olho { animation-name: olho-dourado, bolinha-flutuar; }
+    .barra-bolinha { animation-name: bolinha-flutuar; }
+  }
+}
